@@ -187,11 +187,14 @@ footer.src{font-size:11px;color:var(--abu);padding:14px 22px;}
     <section class="page" id="page-kkpa">
       <div id="emptyKkpa" class="empty"><b>Belum ada data</b>Unggah file Excel terlebih dulu.</div>
       <div id="kkpaBody" style="display:none">
-        <div class="grid grid2b">
-          <div class="card"><h3>Crop Performance KKPA (MT)</h3><div class="chartbox"><canvas id="chartKkpa1"></canvas></div></div>
-          <div class="card"><h3>YPH KKPA (MT/Ha)</h3><div class="chartbox"><canvas id="chartKkpa2"></canvas></div></div>
+        <div id="noKkpaNote" class="empty" style="display:none"><b>Tidak ada program KKPA</b>Estate ini tidak memiliki sheet &ldquo;REPORT KKPA&rdquo;/&ldquo;KKPA&rdquo; pada file Excel, kemungkinan karena estate ini memang tidak memiliki program plasma/KKPA.</div>
+        <div id="kkpaDataWrap">
+          <div class="grid grid2b">
+            <div class="card"><h3>Crop Performance KKPA (MT)</h3><div class="chartbox"><canvas id="chartKkpa1"></canvas></div></div>
+            <div class="card"><h3>YPH KKPA (MT/Ha)</h3><div class="chartbox"><canvas id="chartKkpa2"></canvas></div></div>
+          </div>
+          <div class="card"><h3>Tabel KKPA</h3><div class="tablewrap"><table id="tblKkpa"></table></div></div>
         </div>
-        <div class="card"><h3>Tabel KKPA</h3><div class="tablewrap"><table id="tblKkpa"></table></div></div>
       </div>
     </section>
 
@@ -945,6 +948,10 @@ document.getElementById("selPeriode").addEventListener("change", renderDivisi);
 document.getElementById("selTabel").addEventListener("change", renderDivisi);
 
 function renderKkpa(){
+  const hasKkpa = DATA.kkpa && DATA.kkpa.length>0;
+  document.getElementById("noKkpaNote").style.display = hasKkpa ? "none" : "block";
+  document.getElementById("kkpaDataWrap").style.display = hasKkpa ? "block" : "none";
+  if(!hasKkpa) return;
   const t1=DATA.kkpa[0], t2=DATA.kkpa[1];
   if(t1){
     document.getElementById("tblKkpa").innerHTML = tableHtml(t1, "ytd");
